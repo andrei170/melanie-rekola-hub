@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Blueprint &middot; For Melanie &middot; AG1</title>
+<meta name="description" content="Funnel Blueprint - built for Melanie Rekola by AG1 Consulting.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Funnel Blueprint &middot; For Melanie">
+<meta property="og:description" content="Part of the funnel audit + less-than-7-day install plan built for @ladylandscape by AG1 Consulting.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script defer data-domain="andrei170.github.io" src="https://plausible.io/js/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back"><span class="arrow">&larr;</span> Back to Hub</a>
+    <span class="nav-title">For Melanie &middot; AG1</span>
+  </div>
+</nav>
+
+<article class="doc">
+  <header class="doc-header">
+    <span class="doc-tag">Architecture</span>
+    <h1>Funnel Blueprint - Melanie Rekola</h1>
+  </header>
+
+  
+<p><strong>Built:</strong> 2026-05-03
+<strong>Architecture doc.</strong> Full funnel diagram, phase mapping, tech stack, integration points. Ships in less than 7 days from kickoff.</p>
+<hr />
+<h2>Top-level funnel diagram</h2>
+<pre><code>                             186K @ladylandscape audience
+                                        |
+                                        v
+                          +-------------------------------+
+                          |  Reels / carousels / posts    |
+                          |  with productised CTAs        |
+                          +---------------+---------------+
+                                          |
+                                          v
+                             link-in-bio router (Linktree)
+                                          |
+              +---------------+-----------+-----------+----------------+
+              |               |                       |                |
+              v               v                       v                v
+        SCORECARD       MASTERMIND               FOUNDATIONS       IN-PERSON
+       (lead magnet)    APPLICATION              ENROLMENT         SERVICE
+              |               |                       |                |
+              v               v                       v                v
+      Email capture     Apply-to-enrol           Stripe direct     Existing site
+       (Beehiiv)         (Typeform)               purchase          inquiry
+              |               |                       |                |
+              v               v                       v                v
+       4-touch nurture  Pre-cohort welcome     Self-paced course   Discovery call
+              |               |                       |                |
+              +-------+-------+                       |                |
+                      |                               |                |
+                      v                               v                v
+              Mastermind landing                 Skool community   Project booking
+                      |                          (Foundations)
+                      v
+              Apply (4-min Typeform)
+                      |
+                      v
+              48-hour application review
+                      |
+                      v
+              Mastermind cohort start
+                      |
+                      v
+              Eight-week programme
+                      |
+                      v
+              Graduation -&gt; 90-day Studio trial
+                      |
+                      v
+              Native Garden Design Studio
+              ($29-$49/mo recurring)
+                      |
+                      v
+              Operator Mentorship invitation
+              ($5,000-$15,000 high-tier)
+</code></pre>
+<hr />
+<h2>Phase mapping (Days 1-7 install)</h2>
+<h3>Day 1 - Foundation + scorecard wireframe</h3>
+<ul>
+<li>Brand colours locked from existing barrielandscapedesign.ca palette + Instagram aesthetic</li>
+<li>Scorecard wireframe drafted: 12 questions, 0-100 score across 5 sub-scores (plant-selection, biodiversity, water, hardscape, client-process)</li>
+<li>Score-band logic finalised: 0-40 (Foundations recommended), 41-70 (Mastermind recommended), 71-100 (Operator Mentorship invitation)</li>
+<li>Audience-type segmentation question added: working designer / horticulture student / serious DIY garden owner / outside-service-area homeowner</li>
+<li>Stripe account verified (Canada-based, CAD + USD enabled)</li>
+<li>Beehiiv account created, Foundations + Mastermind tag taxonomy set up</li>
+<li>Skool community shell created for Studio + Mastermind</li>
+<li>Domain decisions locked (subdomain or path - default: melanie.app or app.barrielandscapedesign.ca)</li>
+</ul>
+<h3>Day 2-3 - Scorecard live + nurture sequence</h3>
+<ul>
+<li>Scorecard built on ScoreApp / Typeform (Typeform default for Canadian payment + integration ease)</li>
+<li>Scorecard embedded on barrielandscapedesign.ca homepage (becomes primary CTA above existing service inquiry form)</li>
+<li>Email capture wired to Beehiiv with score-band tag automation</li>
+<li>4-touch scorecard-result nurture sequence drafted + scheduled per score band:</li>
+<li>Touch 1 (immediate): Score reveal + 1-paragraph diagnostic + recommended next step</li>
+<li>Touch 2 (Day 2): "What I noticed in your score" + relevant reel embed</li>
+<li>Touch 3 (Day 4): Pre-frame for the mastermind / Foundations / Studio offer matched to score band</li>
+<li>Touch 4 (Day 7): Direct CTA to apply / enrol / join</li>
+<li>Plausible analytics wired to scorecard + barrielandscapedesign.ca</li>
+<li>Pixel + GA4 (light setup, Day 1; full event-tracking by Day 5)</li>
+</ul>
+<h3>Day 4-5 - Mastermind landing page deployed</h3>
+<ul>
+<li>Landing page goes live on andrei170.github.io/melanie-rekola-landing/ (already built, in earth and garden palette)</li>
+<li>Custom domain points to landing in Day 5 (mastermind.melanierekola.com or path on existing domain)</li>
+<li>Hero VSL placeholder loaded (Scandinavian-style garden reference clip)</li>
+<li>Typeform application embedded (uTtFirS4 placeholder swapped for the Mastermind-specific form ID on Day 4)</li>
+<li>Stripe + Skool wired to the application: on-submit, applicant routed to Stripe checkout for Foundations OR to mastermind waitlist for the eight-week tier</li>
+<li>Apply-to-enrol flow tested end-to-end on Day 5</li>
+</ul>
+<h3>Day 5-7 - VSL + welcome flow + service-site update</h3>
+<ul>
+<li>Custom 90-second Melanie VSL filmed at her existing studio / on a finished install (Day 5-6)</li>
+<li>VSL edited + embedded on landing (Day 7)</li>
+<li>Pre-mastermind welcome flow live (3 touches): welcome + cohort prep + first-week brief</li>
+<li>barrielandscapedesign.ca homepage updated: scorecard above the fold, service inquiry form below</li>
+<li>Service inquiry form keeps current routing (no disruption to existing high-margin in-person + remote design line)</li>
+<li>Native Garden Design Studio recurring community open for early-access cohort priority (Mastermind applicants get the 90-day Studio trial as part of their welcome flow)</li>
+</ul>
+<hr />
+<h2>Tech stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scorecard</td>
+<td>Typeform</td>
+<td>Canadian payment friendly + native integrations + low-touch UX</td>
+</tr>
+<tr>
+<td>Email + nurture</td>
+<td>Beehiiv</td>
+<td>Newsletter + automation in one + creator-friendly pricing + payments-ready</td>
+</tr>
+<tr>
+<td>Landing pages</td>
+<td>Static HTML on GitHub Pages (custom domain)</td>
+<td>Deploy-ready, free hosting, custom-domain CNAME, fast load</td>
+</tr>
+<tr>
+<td>Course platform</td>
+<td>Skool</td>
+<td>Foundations + Mastermind + Studio community in one platform + cohort-friendly + lifetime access friendly</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Stripe (CAD + USD)</td>
+<td>Default Canadian operator payment processor</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Plausible (privacy-first) + GA4</td>
+<td>Plausible for visible analytics + GA4 for paid traffic conversion tracking</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>Meta Pixel + Pinterest Tag</td>
+<td>Reels acquisition + Pinterest long-tail garden traffic</td>
+</tr>
+<tr>
+<td>Application form</td>
+<td>Typeform</td>
+<td>Same vendor as scorecard + low-friction four-minute form</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>Existing Calendly / Cal.com</td>
+<td>Discovery / strategy call routing for Operator Mentorship invitation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> This stack is pre-vetted for Canada-based sole-operator creator businesses. Stripe Canada handles CAD + USD. Skool handles tax for course sales. Beehiiv handles email + monetisation if Melanie wants to add a paid newsletter tier later.</p>
+<hr />
+<h2>Integration points</h2>
+<h3>Scorecard -&gt; Beehiiv -&gt; Mastermind landing</h3>
+<ol>
+<li>Visitor takes scorecard</li>
+<li>Score band + audience-type tag applied</li>
+<li>Email captured + tagged in Beehiiv</li>
+<li>4-touch nurture sequence triggered, segmented by score band</li>
+<li>CTA at touch 4 routes to mastermind landing (working-designer + horticulture-student score bands) or Foundations enrolment (DIY garden owner + outside-service-area bands)</li>
+</ol>
+<h3>Mastermind landing -&gt; Typeform application -&gt; Stripe + Skool</h3>
+<ol>
+<li>Visitor lands on mastermind page</li>
+<li>Application form submitted (4 minutes)</li>
+<li>On-submit: Stripe payment intent for Foundations tier, OR mastermind waitlist confirmation for the $1,997-$2,997 tier</li>
+<li>Mastermind tier: 48-hour review window, then Stripe payment link emailed</li>
+<li>Payment cleared: Skool invitation sent + welcome flow triggered (3 touches over the 5 days before cohort start)</li>
+</ol>
+<h3>Mastermind graduation -&gt; Studio recurring -&gt; Mentorship invitation</h3>
+<ol>
+<li>Cohort completes week 8</li>
+<li>Default 90-day Native Garden Design Studio trial activated for all graduates</li>
+<li>After 90 days: opt-in to keep at $29-$49/mo</li>
+<li>Top 8-10 graduates per quarterly intake receive Operator Mentorship invitation</li>
+<li>Mentorship intake opens by invite, not public application</li>
+</ol>
+<h3>barrielandscapedesign.ca homepage update</h3>
+<ul>
+<li>Scorecard CTA above the fold (primary)</li>
+<li>In-person + remote design service inquiry form (existing) becomes secondary CTA</li>
+<li>Bio link on @ladylandscape Instagram routes to scorecard, not service inquiry directly</li>
+<li>Houzz + HomeStars listings keep their existing routing (no need to change owned third-party surfaces during install)</li>
+</ul>
+<hr />
+<h2>Phase 3+4 (post-install scaling layers)</h2>
+<h3>Phase 3 (week 2-4 post-install)</h3>
+<ul>
+<li>Operator Mentorship landing page deployed (separate from mastermind landing)</li>
+<li>Custom Melanie-filmed 90-second VSL replaces placeholder</li>
+<li>Pinterest pin batch upload (quarterly photoshoot output)</li>
+<li>YouTube long-form #1 goes live ("How I Run an Eight-Week Mastermind Critique")</li>
+</ul>
+<h3>Phase 4 (week 5+ post-install)</h3>
+<ul>
+<li>Pixel + GA4 + Plausible event tracking fully fired</li>
+<li>Top-performing organic Reels repurposed as Meta + Pinterest + TikTok ads</li>
+<li>Retargeting campaigns for: scorecard starts (no submit), mastermind landing visits (no application), Foundations cart abandons, application submits (no Stripe payment)</li>
+<li>Cold campaigns to lookalikes of: Mastermind buyers + Foundations buyers + Studio members</li>
+<li>Lead flow target: 2x cohort fill-rate within 6 months (60 applications per cohort intake, accept 30)</li>
+</ul>
+<hr />
+<h2>Numbers locked</h2>
+<ul>
+<li><strong>Mastermind cohort cap:</strong> 30 designers</li>
+<li><strong>Mentorship intake cap:</strong> 8-10 mentees per quarterly intake</li>
+<li><strong>Foundations:</strong> unlimited self-paced</li>
+<li><strong>Studio recurring:</strong> unlimited</li>
+<li><strong>Quarterly cadence:</strong> Mastermind opens 4x/year (Q1 / Q2 / Q3 / Q4 intake windows)</li>
+<li><strong>Apply-to-cohort window:</strong> 14 days from public open</li>
+<li><strong>Cohort start:</strong> 21 days from cohort close (gives applicants time to prep + Melanie time to review applications)</li>
+</ul>
+<hr />
+<h2>Failure modes + mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scorecard conversion rate low (&lt;8%)</td>
+<td>Test single-page version vs multi-step. Test removing email gate at end (capture mid-flow).</td>
+</tr>
+<tr>
+<td>Mastermind cohort under-fills first intake</td>
+<td>Open the cohort to scorecard list 48 hours early. Cap at 25 instead of 30 for the first intake to lock the social proof of "filled."</td>
+</tr>
+<tr>
+<td>Foundations cannibalises mastermind</td>
+<td>Clear price-tier separation in copy: "Foundations is the self-paced lower tier; Mastermind is the live system + critique + community." Score-band routing handles the rest.</td>
+</tr>
+<tr>
+<td>Service business takes a hit during install</td>
+<td>Service inquiry form stays live throughout install. No disruption to existing routing.</td>
+</tr>
+<tr>
+<td>Custom domain DNS delay</td>
+<td>GitHub Pages staging URL goes live first; custom domain CNAME swaps in once propagated (24-48 hour buffer).</td>
+</tr>
+<tr>
+<td>Mastermind applicant-to-payment drop-off &gt;30%</td>
+<td>Add a 24-hour follow-up email + 1 SMS (consent at application). Direct payment link in both.</td>
+</tr>
+</tbody>
+</table>
+
+  <footer class="doc-footer">
+    <a href="index.html" class="doc-footer-link">Back to Hub</a>
+    <div class="doc-meta">Prepared 2026-05-03 &middot; Built for @ladylandscape</div>
+  </footer>
+</article>
+
+</body>
+</html>
